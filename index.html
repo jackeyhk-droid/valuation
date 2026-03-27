@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Valuation Methods Guide | 企業估值方法全覽</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+        /* ========== THEME VARIABLES ========== */
+        :root, [data-theme="dark"] {
+            --bg-deep: #0a0e1a;
+            --bg-card: #12182d;
+            --bg-card-hover: #1a2340;
+            --bg-sidebar: rgba(13,18,32,0.97);
+            --accent-gold: #f0b90b;
+            --accent-gold-bright: #ffd54f;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-red: #ef4444;
+            --accent-cyan: #06b6d4;
+            --accent-orange: #f97316;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c5d6;
+            --text-muted: #64748b;
+            --border-subtle: rgba(255,255,255,0.08);
+            --border-active: rgba(240,185,11,0.4);
+            --overlay-bg: rgba(0,0,0,0.55);
+            --code-bg: rgba(0,0,0,0.4);
+            --scenario-bg: rgba(240,185,11,0.08);
+            --scenario-border: rgba(240,185,11,0.2);
+            --danger-bg: rgba(239,68,68,0.08);
+            --danger-border: rgba(239,68,68,0.2);
+            --example-bg: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.15);
+            --shadow-card-hover: 0 20px 25px -5px rgba(0,0,0,0.35), 0 8px 10px -6px rgba(0,0,0,0.25);
+            --shadow-fab: 0 4px 14px rgba(0,0,0,0.3), 0 0 20px var(--fab-glow);
+            --drawer-bg: rgba(18,24,45,0.94);
+            --scrollbar-track: rgba(255,255,255,0.04);
+            --scrollbar-thumb: rgba(255,255,255,0.12);
+            --scrollbar-thumb-hover: rgba(255,255,255,0.22);
+            --slider-track-fill: var(--accent-green);
+        }
+
+        [data-theme="light"] {
+            --bg-deep: #f4f5f9;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f7f8fc;
+            --bg-sidebar: rgba(255,255,255,0.97);
+            --accent-gold: #b8860b;
+            --accent-gold-bright: #1e40af;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-red: #dc2626;
+            --accent-cyan: #0891b2;
+            --accent-orange: #ea580c;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --border-subtle: rgba(0,0,0,0.07);
+            --border-active: rgba(30,64,175,0.35);
+            --overlay-bg: rgba(0,0,0,0.25);
+            --code-bg: rgba(0,0,0,0.04);
+            --scenario-bg: rgba(30,64,175,0.04);
+            --scenario-border: rgba(30,64,175,0.15);
+            --danger-bg: rgba(220,38,38,0.05);
+            --danger-border: rgba(220,38,38,0.15);
+            --example-bg: linear-gradient(135deg, rgba(37,99,235,0.04), rgba(124,58,237,0.04));
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+            --shadow-card-hover: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+            --shadow-fab: 0 4px 14px rgba(0,0,0,0.1), 0 0 16px var(--fab-glow);
+            --drawer-bg: rgba(255,255,255,0.96);
+            --scrollbar-track: rgba(0,0,0,0.03);
+            --scrollbar-thumb: rgba(0,0,0,0.12);
+            --scrollbar-thumb-hover: rgba(0,0,0,0.22);
+            --slider-track-fill: var(--accent-blue);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.35s, color 0.35s;
+        }
+
+        /* ========== READING PROGRESS BAR ========== */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan));
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* ========== FOCUS-VISIBLE ========== */
+        *:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 4px rgba(240,185,11,0.25);
+            border-radius: 4px;
+        }
+        .search-input:focus-visible, .calc-input:focus-visible, .dcalc-input:focus-visible {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(240,185,11,0.2);
+        }
+
+        /* ========== CUSTOM SCROLLBARS ========== */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+        .drawer-body::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+
+        /* ========== TYPOGRAPHY REFINEMENTS ========== */
+        h1, .section-title, .drawer-title, .method-name {
+            letter-spacing: -0.02em;
+        }
+
+        /* ========== SEARCH HIGHLIGHT ========== */
+        mark.search-highlight {
+            background: rgba(240,185,11,0.35);
+            color: var(--text-primary);
+            padding: 1px 3px;
+            border-radius: 3px;
+        }
+
+        /* ========== LAYOUT ========== */
+        .app-layout { display: flex; min-height: 100vh; }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            position: fixed;
+            top: 0; left: 0;
+            height: 100vh;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(16px);
+            border-right: 1px solid var(--border-subtle);
+            padding: 20px 0;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s ease, background 0.35s;
+        }
+        .sidebar-header { padding: 0 20px 20px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 16px; }
+        .sidebar-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--accent-gold); margin-bottom: 4px; }
+        .sidebar-subtitle { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-section { padding: 0 12px; margin-bottom: 20px; }
+        .nav-section-title { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; padding: 8px 12px; margin-bottom: 4px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+            color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; transition: all 0.2s; cursor: pointer;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text-primary); }
+        [data-theme="light"] .nav-item:hover { background: rgba(0,0,0,0.04); }
+        .nav-item.active { background: rgba(240,185,11,0.15); color: var(--accent-gold); font-weight: 600; }
+        .nav-item .icon { font-size: 1rem; width: 20px; text-align: center; }
+        .nav-item .count { margin-left: auto; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; color: var(--text-muted); }
+        [data-theme="light"] .nav-item .count { background: rgba(0,0,0,0.06); }
+        .sidebar-toggle {
+            display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+            width: 44px; height: 44px; background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 10px; cursor: pointer; color: var(--text-primary); font-size: 1.2rem;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content { flex: 1; margin-left: 280px; min-height: 100vh; transition: margin 0.3s; }
+
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--bg-deep);
+            border-bottom: 1px solid transparent;
+            padding: 12px 30px; display: flex; align-items: center; gap: 16px;
+            transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+        }
+        .top-bar.scrolled {
+            border-bottom-color: var(--border-subtle);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        [data-theme="dark"] .top-bar { background: rgba(10,14,26,0.88); }
+        [data-theme="dark"] .top-bar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+        .search-container { flex: 1; max-width: 460px; position: relative; }
+        .search-input {
+            width: 100%; padding: 10px 14px 10px 40px;
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px;
+            color: var(--text-primary); font-size: 0.88rem; font-family: inherit; transition: all 0.2s;
+        }
+        .search-input:focus { outline: none; border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(240,185,11,0.1); }
+        .search-input::placeholder { color: var(--text-muted); }
+        .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.95rem; }
+        .search-shortcut { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 3px 7px; background: rgba(128,128,128,0.15); border-radius: 4px; font-size: 0.65rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; transition: opacity 0.2s; }
+        .search-clear {
+            position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+            width: 22px; height: 22px; border-radius: 50%; background: rgba(128,128,128,0.2);
+            border: none; color: var(--text-muted); font-size: 0.75rem; cursor: pointer;
+            display: none; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .search-clear:hover { background: var(--accent-red); color: #fff; }
+        .search-input:not(:placeholder-shown) ~ .search-shortcut { opacity: 0; pointer-events: none; }
+        .search-input:not(:placeholder-shown) ~ .search-clear { display: flex; }
+        .top-bar-actions { display: flex; gap: 8px; margin-left: auto; }
+        .action-btn {
+            padding: 9px 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px;
+            color: var(--text-secondary); font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 7px; font-family: inherit; white-space: nowrap;
+        }
+        .action-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); border-color: var(--accent-gold); }
+        .action-btn.primary { background: linear-gradient(135deg, var(--accent-gold), #d4a00a); color: #000; border-color: transparent; font-weight: 600; }
+        .action-btn.primary:hover { filter: brightness(1.1); }
+
+        /* Theme toggle */
+        .theme-toggle {
+            width: 40px; height: 40px; border-radius: 10px; background: var(--bg-card);
+            border: 1px solid var(--border-subtle); cursor: pointer; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .theme-toggle:hover { border-color: var(--accent-gold); background: var(--bg-card-hover); }
+
+        /* ========== CONTAINER ========== */
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 30px; }
+
+        /* ========== HEADER ========== */
+        .header { text-align: center; margin-bottom: 50px; position: relative; }
+        .header::before {
+            content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+            width: 500px; height: 500px; background: radial-gradient(circle, rgba(240,185,11,0.12) 0%, transparent 70%); pointer-events: none;
+        }
+        [data-theme="light"] .header::before { background: radial-gradient(circle, rgba(196,146,0,0.08) 0%, transparent 70%); }
+        .header h1 {
+            font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3rem);
+            background: linear-gradient(135deg, var(--accent-gold), var(--text-primary), var(--accent-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
+        }
+        .header .subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+        .header .badge {
+            display: inline-block; padding: 6px 16px; background: linear-gradient(135deg, var(--accent-gold), #d4a00a);
+            color: #000; font-weight: 700; font-size: 0.7rem; border-radius: 20px; margin-bottom: 16px; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+
+        /* ========== SECTIONS ========== */
+        .section { margin-bottom: 60px; scroll-margin-top: 80px; }
+        .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+        .section-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .section-icon.gold { background: rgba(240,185,11,0.15); }
+        .section-icon.blue { background: rgba(59,130,246,0.15); }
+        .section-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--text-primary); }
+        .section-title-cn { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+
+        /* ========== DECISION TABLE ========== */
+        .decision-table-container { background: var(--bg-card); border-radius: 16px; padding: 24px; border: 1px solid var(--border-subtle); overflow-x: auto; transition: background 0.35s; box-shadow: var(--shadow-card); }
+        .decision-table { width: 100%; border-collapse: collapse; }
+        .decision-table th, .decision-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+        .decision-table th { background: rgba(240,185,11,0.08); font-weight: 600; font-size: 0.8rem; color: var(--accent-gold-bright); text-transform: uppercase; letter-spacing: 1px; }
+        .decision-table td { font-size: 0.88rem; color: var(--text-secondary); }
+        .decision-table tr:hover td { background: rgba(128,128,128,0.04); }
+        .recommend-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .recommend-badge.primary { background: rgba(16,185,129,0.2); color: #4ade80; }
+        .recommend-badge.secondary { background: rgba(59,130,246,0.2); color: #60a5fa; }
+        [data-theme="light"] .recommend-badge.primary { color: #059669; }
+        [data-theme="light"] .recommend-badge.secondary { color: #2563eb; }
+        .decision-cards { display: none; }
+        .decision-card-item { background: var(--bg-card); border-radius: 12px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border-subtle); }
+        .decision-card-header { font-weight: 600; font-size: 1rem; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); color: var(--accent-gold); }
+        .decision-card-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.85rem; }
+        .decision-card-label { color: var(--text-muted); }
+        .decision-card-value { color: var(--text-secondary); text-align: right; max-width: 60%; }
+
+        /* ========== METHOD CARDS ========== */
+        .methods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+        .method-card {
+            background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-subtle);
+            overflow: hidden; transition: all 0.35s cubic-bezier(0.22,0.61,0.36,1);
+            box-shadow: var(--shadow-card);
+        }
+        .method-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--border-active); }
+        .method-card.hidden { display: none; }
+        .card-accent { height: 3px; background: linear-gradient(90deg, var(--accent-gold), #d4a00a); }
+        .card-accent.blue { background: linear-gradient(90deg, var(--accent-blue), #2563eb); }
+        .card-body { padding: 28px 32px; }
+
+        /* Card collapse toggle */
+        .card-collapse-toggle {
+            display: none; /* shown on mobile */
+            width: 100%; background: none; border: none; cursor: pointer; text-align: left;
+        }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+        .method-name { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+        .method-name-cn { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+        .accuracy-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 16px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+        .accuracy-high { background: rgba(16,185,129,0.2); color: #4ade80; }
+        .accuracy-medium { background: rgba(240,185,11,0.2); color: var(--accent-gold-bright); }
+        .accuracy-low { background: rgba(239,68,68,0.2); color: #f87171; }
+        [data-theme="light"] .accuracy-high { color: #059669; }
+        [data-theme="light"] .accuracy-medium { color: #a07800; }
+        [data-theme="light"] .accuracy-low { color: #dc2626; }
+
+        .collapse-icon { display: none; font-size: 1.2rem; color: var(--text-muted); transition: transform 0.3s; }
+
+        .card-collapsible { max-height: 2000px; overflow: hidden; transition: max-height 0.4s ease; }
+        .method-card.collapsed .card-collapsible { max-height: 0; }
+        .method-card.collapsed .collapse-icon { transform: rotate(180deg); }
+
+        /* Card Tabs */
+        .card-tabs { display: flex; gap: 4px; background: var(--code-bg); padding: 4px; border-radius: 10px; margin-bottom: 18px; }
+        .card-tab {
+            flex: 1; padding: 8px 12px; background: transparent; border: none; border-radius: 8px;
+            color: var(--text-muted); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: inherit;
+        }
+        .card-tab:hover { color: var(--text-primary); background: rgba(128,128,128,0.1); }
+        .card-tab.active { background: var(--accent-gold); color: #000; font-weight: 600; }
+
+        .tab-content { display: none; opacity: 0; transform: translateY(6px); }
+        .tab-content.active { display: block; animation: tabFadeIn 0.3s cubic-bezier(0.22,0.61,0.36,1) forwards; }
+        @keyframes tabFadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+        /* Formula Box */
+        .formula-box { background: var(--code-bg); border-radius: 10px; padding: 16px 18px; margin: 14px 0; border-left: 3px solid var(--accent-gold); }
+        .formula-box.blue { border-left-color: var(--accent-blue); }
+        .formula-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .formula-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; }
+        .copy-btn { padding: 4px 10px; background: rgba(128,128,128,0.15); border: none; border-radius: 6px; color: var(--text-muted); font-size: 0.7rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px; }
+        .copy-btn:hover { background: var(--accent-gold); color: #000; }
+        .copy-btn.copied { background: var(--accent-green); color: #fff; }
+        .formula { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.7; color: var(--text-primary); }
+        .formula .var { color: var(--accent-cyan); cursor: help; border-bottom: 1px dotted var(--accent-cyan); }
+        .formula .op { color: var(--accent-gold); }
+
+        /* Tooltip */
+        .tooltip { position: relative; }
+        .tooltip::after {
+            content: attr(data-tooltip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+            padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px;
+            font-size: 0.75rem; font-family: 'Noto Sans TC', sans-serif; color: var(--text-primary); white-space: nowrap;
+            opacity: 0; visibility: hidden; transition: all 0.2s; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .tooltip:hover::after { opacity: 1; visibility: visible; bottom: calc(100% + 8px); }
+
+        /* Scenario & Example */
+        .scenario-box { background: var(--scenario-bg); border: 1px solid var(--scenario-border); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+        .scenario-label { font-size: 0.7rem; color: var(--accent-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .scenario-text { color: var(--text-primary); font-size: 0.95rem; line-height: 1.6; }
+        .scenario-box.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+        .scenario-box.danger .scenario-label { color: var(--accent-red); }
+        .example-box { background: var(--example-bg); border-radius: 10px; padding: 16px; margin-top: 12px; }
+        .example-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .example-company { font-weight: 700; font-size: 0.9rem; }
+        .example-ticker { padding: 3px 8px; background: rgba(128,128,128,0.15); border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent-cyan); }
+        .example-calc { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-secondary); background: var(--code-bg); padding: 12px; border-radius: 8px; line-height: 1.8; }
+
+        /* ========== GLOSSARY ========== */
+        .glossary { background: var(--bg-card); border-radius: 16px; padding: 30px; border: 1px solid var(--border-subtle); transition: background 0.35s; box-shadow: var(--shadow-card); }
+        .glossary h2 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 24px; color: var(--accent-gold); }
+        .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+        .glossary-item { display: flex; gap: 12px; padding: 10px 14px; background: var(--code-bg); border-radius: 8px; align-items: center; }
+        .glossary-abbr { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; color: var(--accent-cyan); min-width: 70px; }
+        .glossary-full { font-size: 0.8rem; color: var(--text-secondary); }
+        .glossary-full .cn { color: var(--text-muted); font-size: 0.75rem; }
+
+        /* ========== BACK TO TOP ========== */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 96px; width: 42px; height: 42px;
+            background: var(--accent-gold); border: none; border-radius: 50%; color: #000; font-size: 1.2rem;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(240,185,11,0.3);
+            opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 90;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* (FAB styles moved to flowchart drawer section) */
+
+        /* ========== SLIDE-OUT DRAWER ========== */
+        .drawer-overlay {
+            position: fixed; inset: 0; background: var(--overlay-bg); backdrop-filter: blur(6px);
+            z-index: 500; opacity: 0; visibility: hidden; transition: all 0.35s;
+        }
+        .drawer-overlay.open { opacity: 1; visibility: visible; }
+        .drawer-panel {
+            position: fixed; top: 0; right: 0; width: min(540px, 92vw); height: 100vh;
+            background: var(--drawer-bg); backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border-subtle);
+            z-index: 501; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22,0.61,0.36,1), background 0.35s;
+            display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+        }
+        .drawer-panel.open { transform: translateX(0); }
+        .drawer-panel.open .drawer-body > * {
+            animation: drawerStagger 0.4s cubic-bezier(0.22,0.61,0.36,1) backwards;
+        }
+        .drawer-panel.open .drawer-body > *:nth-child(1) { animation-delay: 0.06s; }
+        .drawer-panel.open .drawer-body > *:nth-child(2) { animation-delay: 0.1s; }
+        .drawer-panel.open .drawer-body > *:nth-child(3) { animation-delay: 0.14s; }
+        .drawer-panel.open .drawer-body > *:nth-child(4) { animation-delay: 0.18s; }
+        .drawer-panel.open .drawer-body > *:nth-child(5) { animation-delay: 0.22s; }
+        .drawer-panel.open .drawer-body > *:nth-child(6) { animation-delay: 0.26s; }
+        .drawer-panel.open .drawer-body > *:nth-child(7) { animation-delay: 0.3s; }
+        .drawer-panel.open .drawer-body > *:nth-child(8) { animation-delay: 0.34s; }
+        .drawer-panel.open .drawer-body > *:nth-child(9) { animation-delay: 0.38s; }
+        .drawer-panel.open .drawer-body > *:nth-child(10) { animation-delay: 0.42s; }
+        @keyframes drawerStagger {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .drawer-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px; border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;
+        }
+        .drawer-title { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--text-primary); }
+        .drawer-title small { font-family: 'Noto Sans TC', sans-serif; font-size: 0.75rem; color: var(--text-muted); font-weight: 400; display: block; }
+        .drawer-close {
+            width: 36px; height: 36px; border-radius: 8px; background: transparent;
+            border: 1px solid var(--border-subtle); cursor: pointer; font-size: 1.1rem;
+            color: var(--text-muted); display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .drawer-close:hover { background: var(--danger-bg); border-color: var(--accent-red); color: var(--accent-red); }
+        .drawer-body { flex: 1; overflow-y: auto; padding: 24px; }
+
+        /* Drawer internal styles */
+        .dcalc-stage-label {
+            font-size: 0.68rem; color: var(--accent-gold); font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; margin: 20px 0 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(240,185,11,0.12);
+        }
+        .dcalc-stage-label:first-child { margin-top: 0; }
+        .dcalc-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .dcalc-label { width: 125px; font-size: 0.78rem; color: var(--text-muted); flex-shrink: 0; line-height: 1.3; }
+        .dcalc-label small { display: block; font-size: 0.62rem; opacity: 0.6; }
+        .dcalc-slider {
+            flex: 1; -webkit-appearance: none; height: 5px;
+            background: linear-gradient(to right, var(--slider-track-fill) 0%, var(--slider-track-fill) var(--fill-pct, 50%), rgba(128,128,128,0.2) var(--fill-pct, 50%), rgba(128,128,128,0.2) 100%);
+            border-radius: 3px; outline: none; transition: background 0.15s;
+        }
+        .dcalc-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--accent-green); border-radius: 50%; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3), 0 0 8px rgba(16,185,129,0.2); transition: transform 0.15s, box-shadow 0.15s; }
+        .dcalc-slider::-webkit-slider-thumb:hover { transform: scale(1.18); box-shadow: 0 2px 10px rgba(16,185,129,0.45), 0 0 12px rgba(16,185,129,0.3); }
+        .dcalc-slider::-moz-range-thumb { width: 16px; height: 16px; background: var(--accent-green); border-radius: 50%; cursor: pointer; border: none; }
+        .dcalc-slider::-moz-range-progress { background: var(--slider-track-fill); border-radius: 3px; height: 5px; }
+        .dcalc-input {
+            width: 82px; padding: 6px 8px; background: var(--code-bg); border: 1px solid var(--border-subtle);
+            border-radius: 6px; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem; text-align: right; transition: border-color 0.2s; flex-shrink: 0;
+        }
+        .dcalc-input:focus { outline: none; border-color: var(--accent-gold); }
+
+        /* CAPM expander */
+        .capm-toggle {
+            background: none; border: 1px solid var(--border-subtle); border-radius: 6px;
+            padding: 2px 6px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted);
+            transition: all 0.2s; flex-shrink: 0; width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .capm-toggle:hover { background: var(--scenario-bg); border-color: var(--accent-gold); color: var(--accent-gold); }
+        .capm-panel {
+            max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease;
+            background: var(--scenario-bg); border-radius: 10px; margin: 0 0 8px;
+        }
+        .capm-panel.open { max-height: 300px; padding: 14px; margin: 8px 0 12px; }
+        .capm-panel .dcalc-row { margin-bottom: 8px; }
+        .capm-panel .dcalc-label { width: 110px; font-size: 0.72rem; }
+        .capm-result { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-gold); text-align: right; padding-top: 6px; border-top: 1px solid rgba(240,185,11,0.12); margin-top: 4px; }
+
+        .dcalc-divider { height: 1px; background: var(--border-subtle); margin: 16px 0; }
+
+        /* Results block */
+        .dcalc-results { background: var(--code-bg); border-radius: 10px; padding: 16px; margin-top: 16px; }
+        .dcalc-result-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+        .dcalc-result-row.total { border-top: 1px solid var(--border-subtle); margin-top: 6px; padding-top: 12px; }
+        .dcalc-result-label { font-size: 0.75rem; color: var(--text-muted); }
+        .dcalc-result-value { font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: var(--text-secondary); }
+        .dcalc-result-value.big { font-size: 1.3rem; color: var(--accent-gold); font-weight: 600; }
+
+        /* Equity Bridge */
+        .equity-bridge { margin-top: 16px; padding: 14px; background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(59,130,246,0.08)); border-radius: 10px; border: 1px solid rgba(139,92,246,0.15); }
+        .equity-bridge-title { font-size: 0.68rem; color: var(--accent-purple); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+        .equity-bridge .dcalc-row { margin-bottom: 8px; }
+        .equity-bridge .dcalc-label { width: 120px; }
+        .implied-price-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 0; border-top: 1px solid rgba(139,92,246,0.15); margin-top: 6px; }
+        .implied-price-label { font-size: 0.78rem; color: var(--accent-purple); font-weight: 600; }
+        .implied-price-value { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--accent-purple); font-weight: 700; }
+
+        /* PV Bar */
+        .pv-bar-section { margin-top: 16px; }
+        .pv-bar-title { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .pv-bar-container { display: flex; height: 28px; border-radius: 6px; overflow: hidden; }
+        .pv-bar-segment { display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; transition: width 0.5s cubic-bezier(0.22,0.61,0.36,1); min-width: 0; overflow: hidden; white-space: nowrap; }
+        .pv-bar-fcf { background: linear-gradient(135deg, var(--accent-cyan), #0891b2); color: #fff; }
+        .pv-bar-tv { background: linear-gradient(135deg, var(--accent-gold), #d4a00a); color: #000; }
+        .pv-bar-legend { display: flex; gap: 16px; margin-top: 6px; }
+        .pv-legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; color: var(--text-muted); }
+        .pv-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+        .pv-legend-dot.fcf { background: var(--accent-cyan); }
+        .pv-legend-dot.tv { background: var(--accent-gold); }
+
+        /* Waterfall Chart */
+        .waterfall-section { margin-top: 18px; }
+        .waterfall-section canvas { max-height: 200px; }
+
+        /* Sensitivity Matrix */
+        .sensitivity-section { margin-top: 20px; }
+        .sensitivity-title { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .sensitivity-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+        .sensitivity-table th { padding: 6px 4px; text-align: center; color: var(--text-muted); font-size: 0.65rem; font-weight: 600; }
+        .sensitivity-table th.corner { background: transparent; }
+        .sensitivity-table th.col-head { color: var(--accent-cyan); }
+        .sensitivity-table th.row-head { color: var(--accent-gold); text-align: right; padding-right: 8px; }
+        .sensitivity-table td {
+            padding: 7px 4px; text-align: center; border-radius: 4px; transition: background 0.3s, color 0.3s;
+            color: var(--text-primary); font-weight: 500;
+        }
+        .sensitivity-table td.current { outline: 2px solid var(--accent-gold); outline-offset: -2px; font-weight: 700; }
+        .sensitivity-axis-label { font-size: 0.6rem; color: var(--text-muted); text-align: center; margin-top: 4px; }
+        .sensitivity-row-label { font-size: 0.6rem; color: var(--text-muted); }
+
+        .mckinsey-note { margin-top: 14px; padding: 10px 12px; background: var(--scenario-bg); border-left: 3px solid var(--accent-gold); border-radius: 0 8px 8px 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
+        .mckinsey-note strong { color: var(--accent-gold-bright); }
+
+        /* ========== FLOWCHART DRAWER ========== */
+        .fc-drawer-panel {
+            position: fixed; top: 0; right: 0; width: min(600px, 94vw); height: 100vh;
+            background: var(--drawer-bg); backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border-subtle);
+            z-index: 501; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22,0.61,0.36,1), background 0.35s;
+            display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+        }
+        .fc-drawer-panel.open { transform: translateX(0); }
+        .fc-drawer-panel.open .drawer-body > * {
+            animation: drawerStagger 0.4s cubic-bezier(0.22,0.61,0.36,1) backwards;
+        }
+        .fc-drawer-panel.open .drawer-body > *:nth-child(1) { animation-delay: 0.06s; }
+        .fc-drawer-panel.open .drawer-body > *:nth-child(2) { animation-delay: 0.12s; }
+        .fc-drawer-panel.open .drawer-body > *:nth-child(3) { animation-delay: 0.18s; }
+        .fc-drawer-panel.open .drawer-body > *:nth-child(4) { animation-delay: 0.24s; }
+
+        .fc-question-card {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            border-radius: 16px; padding: 24px; text-align: center;
+            border: 1px solid rgba(59,130,246,0.2); animation: tabFadeIn 0.35s ease forwards;
+        }
+        .fc-question-number {
+            display: inline-block; width: 32px; height: 32px; line-height: 32px;
+            background: var(--accent-blue); color: #fff; border-radius: 50%; font-weight: 700; margin-bottom: 12px; font-size: 0.9rem;
+        }
+        .fc-question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+        .fc-question-text-en { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; }
+        .fc-options { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .fc-option-btn {
+            padding: 12px 24px; border: 2px solid var(--accent-blue); background: transparent;
+            color: var(--text-primary); font-size: 0.9rem; font-weight: 600; border-radius: 10px;
+            cursor: pointer; transition: all 0.25s; font-family: inherit; min-width: 110px;
+        }
+        .fc-option-btn:hover { transform: translateY(-2px); }
+        .fc-option-btn.yes { border-color: var(--accent-green); }
+        .fc-option-btn.yes:hover { background: var(--accent-green); color: #fff; }
+        .fc-option-btn.no { border-color: var(--accent-orange); }
+        .fc-option-btn.no:hover { background: var(--accent-orange); color: #fff; }
+
+        .fc-result-card {
+            background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(6,182,212,0.12));
+            border-radius: 16px; padding: 24px; text-align: center;
+            border: 2px solid var(--accent-green); animation: tabFadeIn 0.35s ease forwards;
+        }
+        .fc-result-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .fc-result-method { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--accent-gold); margin-bottom: 4px; }
+        .fc-result-method-cn { font-size: 1rem; color: var(--text-secondary); margin-bottom: 16px; }
+        .fc-result-reason {
+            background: var(--code-bg); border-radius: 10px; padding: 14px; margin: 12px 0; text-align: left;
+        }
+        .fc-result-reason h4 { color: var(--accent-cyan); margin-bottom: 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
+        .fc-result-reason p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
+
+        .fc-result-multiples {
+            background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.2);
+            border-radius: 10px; padding: 14px; margin: 12px 0; text-align: left;
+        }
+        .fc-result-multiples h4 { color: var(--accent-purple); margin-bottom: 8px; font-size: 0.78rem; text-transform: uppercase; }
+        .fc-multiple-tag {
+            display: inline-block; padding: 6px 12px; background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
+            color: #fff; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 600; margin: 3px;
+        }
+        .fc-multiple-desc { color: var(--text-secondary); font-size: 0.78rem; margin-top: 8px; line-height: 1.5; }
+
+        .fc-result-alts { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+        .fc-result-alts h4 { color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; margin-bottom: 8px; text-align: center; }
+        .fc-alt-methods { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .fc-alt-method { padding: 5px 12px; background: rgba(128,128,128,0.12); border-radius: 16px; font-size: 0.78rem; color: var(--text-secondary); }
+
+        .fc-restart-btn {
+            margin-top: 16px; padding: 10px 28px; background: linear-gradient(135deg, var(--accent-gold), #d4a00a);
+            color: #000; border: none; font-size: 0.9rem; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.3s;
+        }
+        .fc-restart-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(240,185,11,0.3); }
+
+        .fc-progress { display: flex; justify-content: center; gap: 6px; margin-bottom: 20px; }
+        .fc-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-subtle); transition: all 0.3s; }
+        .fc-dot.active { background: var(--accent-blue); box-shadow: 0 0 8px var(--accent-blue); }
+        .fc-dot.completed { background: var(--accent-green); }
+
+        /* Multiples Reference in Flowchart Drawer */
+        .fc-multiples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
+        .fc-mult-card {
+            background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.15);
+            border-radius: 10px; padding: 12px; transition: all 0.2s;
+        }
+        .fc-mult-card:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+        .fc-mult-name { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; color: var(--accent-purple); margin-bottom: 2px; }
+        .fc-mult-cn { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 6px; }
+        .fc-mult-when { font-size: 0.68rem; color: var(--text-secondary); line-height: 1.4; }
+
+        .fc-section-divider { height: 1px; background: var(--border-subtle); margin: 24px 0 16px; }
+        .fc-section-title { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--accent-purple); margin-bottom: 12px; text-align: center; }
+
+        /* FAB group */
+        .fab-group { position: fixed; bottom: 30px; right: 30px; z-index: 90; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+        .calc-fab, .fc-fab {
+            width: 52px; height: 52px; border: none; border-radius: 14px; color: #fff; font-size: 1.35rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.35s cubic-bezier(0.22,0.61,0.36,1); position: relative;
+        }
+        .calc-fab { --fab-glow: rgba(16,185,129,0.35); background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan)); box-shadow: 0 4px 14px rgba(16,185,129,0.3), 0 0 22px rgba(16,185,129,0.2); }
+        .fc-fab { --fab-glow: rgba(59,130,246,0.35); background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); box-shadow: 0 4px 14px rgba(59,130,246,0.3), 0 0 22px rgba(99,102,241,0.2); }
+        .calc-fab:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 6px 20px rgba(16,185,129,0.4), 0 0 30px rgba(16,185,129,0.3); }
+        .fc-fab:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 6px 20px rgba(59,130,246,0.4), 0 0 30px rgba(99,102,241,0.3); }
+        .fab-tooltip {
+            position: absolute; right: 62px; top: 50%; transform: translateY(-50%);
+            background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 5px 10px;
+            border-radius: 6px; font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap;
+            opacity: 0; transition: opacity 0.2s; pointer-events: none;
+        }
+        .calc-fab:hover .fab-tooltip, .fc-fab:hover .fab-tooltip { opacity: 1; }
+
+        @media (max-width: 768px) {
+            .fab-group { bottom: 20px; right: 14px; }
+            .calc-fab, .fc-fab { width: 46px; height: 46px; font-size: 1.2rem; }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer { text-align: center; padding: 40px 30px; border-top: 1px solid var(--border-subtle); margin-top: 60px; }
+        .footer-note { font-size: 0.85rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto 16px; line-height: 1.7; }
+        .footer-credit { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* ========== NO RESULTS ========== */
+        .no-results { text-align: center; padding: 60px 20px; color: var(--text-muted); display: none; }
+        .no-results.visible { display: block; }
+        .no-results-icon { font-size: 3rem; margin-bottom: 16px; }
+        .no-results-text { font-size: 1.1rem; margin-bottom: 8px; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+            .main-content { margin-left: 0; }
+            .methods-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            .top-bar { padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+            .search-container { order: 2; flex-basis: 100%; margin-top: 4px; }
+            .top-bar-actions { margin-left: auto; }
+            .decision-table { display: none; }
+            .decision-cards { display: block; }
+            .methods-grid { grid-template-columns: 1fr; }
+            .card-tabs { flex-wrap: wrap; }
+            .card-tab { flex-basis: calc(50% - 4px); }
+            .card-body { padding: 20px 18px; }
+            .collapse-icon { display: inline-block; }
+            .dcalc-row { flex-wrap: wrap; }
+            .dcalc-label { width: 100%; margin-bottom: -2px; }
+            .calc-fab { bottom: 24px; right: 16px; width: 50px; height: 50px; font-size: 1.3rem; }
+            .back-to-top { bottom: 24px; right: 76px; width: 42px; height: 42px; }
+            /* Tooltip: prevent overflow on narrow screens */
+            .tooltip::after {
+                left: auto; right: auto; transform: none;
+                position: fixed; bottom: auto; top: auto;
+                max-width: 80vw; white-space: normal; word-break: break-word;
+                display: none;
+            }
+            .tooltip:active::after,
+            .tooltip:focus::after {
+                display: block;
+                position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+                z-index: 9999;
+                box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+            }
+        }
+
+        /* ========== PRINT ========== */
+        @media print {
+            body {
+                background: #fff; color: #000;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .sidebar, .top-bar, .back-to-top, .sidebar-toggle, .copy-btn, .card-tabs, .calc-fab, .fc-fab, .fab-group, .reading-progress, .drawer-overlay, .drawer-panel, .fc-drawer-panel, .theme-toggle { display: none !important; }
+            .main-content { margin-left: 0; }
+            .method-card, .decision-table-container, .glossary { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+            .tab-content { display: block !important; opacity: 1 !important; transform: none !important; animation: none !important; }
+            .card-collapsible { max-height: none !important; }
+            .header h1 { background: none; -webkit-text-fill-color: #000; }
+            .formula { color: #000; }
+            .formula .var { color: #0066cc; border-bottom-color: #0066cc; }
+            .formula .op { color: #cc6600; }
+            .card-accent { height: 3px; }
+            .accuracy-badge, .recommend-badge { border: 1px solid #ccc; }
+            .formula-box { background: #f8f9fa !important; border-left: 3px solid #0066cc; }
+            .formula-box.blue { border-left-color: #2563eb; }
+            .scenario-box { background: #fefce8 !important; border: 1px solid #d4a00a; }
+            .scenario-box.danger { background: #fef2f2 !important; border-color: #dc2626; }
+            .example-box { background: #f0f4ff !important; }
+            .glossary-item { background: #f8f9fa !important; }
+            .badge { background: #f0b90b !important; color: #000 !important; }
+            .decision-table th { background: #fef9e7 !important; color: #92400e; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <div class="app-layout">
+        <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">☰</button>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">📊 Valuation Guide</div>
+                <div class="sidebar-subtitle">McKinsey Framework</div>
+            </div>
+            <nav class="nav-section">
+                <div class="nav-section-title">Quick Access</div>
+                <a href="#decision-guide" class="nav-item"><span class="icon">🎯</span><span>Method Selection</span></a>
+                <a class="nav-item" onclick="openDrawer()" style="cursor:pointer"><span class="icon">🧮</span><span>DCF Calculator</span></a>
+                <a class="nav-item" onclick="openFlowchart()" style="cursor:pointer"><span class="icon">🔀</span><span>Decision Flowchart</span></a>
+            </nav>
+            <nav class="nav-section">
+                <div class="nav-section-title">Valuation Methods</div>
+                <a href="#dcf-methods" class="nav-item"><span class="icon">💰</span><span>DCF Methods</span><span class="count">4</span></a>
+                <a href="#multiples" class="nav-item"><span class="icon">📈</span><span>Multiples</span><span class="count">6</span></a>
+            </nav>
+            <nav class="nav-section">
+                <div class="nav-section-title">Reference</div>
+                <a href="#glossary" class="nav-item"><span class="icon">📖</span><span>Glossary</span><span class="count">40</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search methods, formulas, terms... ⌘K" aria-label="Search valuation methods, formulas, and terms">
+                    <span class="search-shortcut">⌘K</span>
+                    <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="action-btn primary" onclick="openDrawer()">🧮 DCF Calc</button>
+                    <button class="action-btn" onclick="openFlowchart()" style="border-color:rgba(139,92,246,0.4)">🎯 Flowchart</button>
+                    <button class="action-btn" onclick="window.print()">📄 PDF</button>
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode" aria-label="Toggle light and dark mode">🌙</button>
+                </div>
+            </header>
+
+            <div class="container">
+                <header class="header" id="top">
+                    <div class="badge">McKinsey Valuation 7th Edition</div>
+                    <h1>Complete Valuation Methods Guide<br>企業估值方法全覽</h1>
+                    <p class="subtitle">Professional reference with interactive DCF calculator, sensitivity analysis, and S&P 500 examples</p>
+                </header>
+
+                <!-- Decision Guide -->
+                <section class="section" id="decision-guide">
+                    <div class="section-header">
+                        <div class="section-icon gold">🎯</div>
+                        <div><h2 class="section-title">Method Selection Guide</h2><div class="section-title-cn">估值方法選擇指南</div></div>
+                    </div>
+                    <div class="decision-table-container">
+                        <table class="decision-table">
+                            <thead><tr><th>Company Type 公司類型</th><th>Primary Method 主要方法</th><th>Cross-Check 交叉驗證</th><th>Key Consideration 關鍵考量</th></tr></thead>
+                            <tbody>
+                                <tr data-searchable="mature stable profitable"><td><strong>Mature & Stable</strong><br><span style="color:var(--text-muted)">成熟穩定企業</span></td><td><span class="recommend-badge primary">⭐ Enterprise DCF</span></td><td>EV/EBITA, P/E</td><td>Focus on ROIC vs WACC spread</td></tr>
+                                <tr data-searchable="high growth technology"><td><strong>High-Growth Tech</strong><br><span style="color:var(--text-muted)">高增長科技</span></td><td><span class="recommend-badge secondary">Scenario DCF</span></td><td>EV/Revenue, PEG</td><td>Weight multiple scenarios</td></tr>
+                                <tr data-searchable="bank insurance financial"><td><strong>Banks / Financial</strong><br><span style="color:var(--text-muted)">銀行/金融</span></td><td><span class="recommend-badge primary">Equity Cash Flow</span></td><td>P/B, Dividend Yield</td><td>Debt is operational, not financing</td></tr>
+                                <tr data-searchable="conglomerate diversified"><td><strong>Diversified Groups</strong><br><span style="color:var(--text-muted)">多元化集團</span></td><td><span class="recommend-badge secondary">Sum-of-Parts</span></td><td>Segment multiples</td><td>Value each segment separately</td></tr>
+                                <tr data-searchable="private equity lbo"><td><strong>PE / LBO Targets</strong><br><span style="color:var(--text-muted)">PE收購目標</span></td><td><span class="recommend-badge secondary">LBO + APV</span></td><td>EV/EBITDA</td><td>IRR sensitivity to leverage</td></tr>
+                                <tr data-searchable="pharma biotech rd"><td><strong>R&D Intensive</strong><br><span style="color:var(--text-muted)">研發密集型</span></td><td><span class="recommend-badge secondary">DCF + Real Options</span></td><td>Pipeline valuation</td><td>Option value of R&D projects</td></tr>
+                                <tr data-searchable="cyclical manufacturing"><td><strong>Cyclical Industries</strong><br><span style="color:var(--text-muted)">週期性行業</span></td><td><span class="recommend-badge secondary">Normalized DCF</span></td><td>Mid-cycle P/E, P/B</td><td>Use cycle-average earnings</td></tr>
+                                <tr data-searchable="distressed turnaround"><td><strong>Distressed / Turnaround</strong><br><span style="color:var(--text-muted)">困境/重組</span></td><td><span class="recommend-badge secondary">Liquidation Value</span></td><td>Recovery analysis</td><td>Downside protection focus</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="decision-cards">
+                            <div class="decision-card-item" data-searchable="mature stable"><div class="decision-card-header">Mature & Stable 成熟穩定企業</div><div class="decision-card-row"><span class="decision-card-label">Primary</span><span class="decision-card-value"><span class="recommend-badge primary">⭐ Enterprise DCF</span></span></div><div class="decision-card-row"><span class="decision-card-label">Cross-Check</span><span class="decision-card-value">EV/EBITA, P/E</span></div></div>
+                            <div class="decision-card-item" data-searchable="high growth technology"><div class="decision-card-header">High-Growth Tech 高增長科技</div><div class="decision-card-row"><span class="decision-card-label">Primary</span><span class="decision-card-value"><span class="recommend-badge secondary">Scenario DCF</span></span></div><div class="decision-card-row"><span class="decision-card-label">Cross-Check</span><span class="decision-card-value">EV/Revenue, PEG</span></div></div>
+                            <div class="decision-card-item" data-searchable="bank insurance financial"><div class="decision-card-header">Banks / Financial 銀行/金融</div><div class="decision-card-row"><span class="decision-card-label">Primary</span><span class="decision-card-value"><span class="recommend-badge primary">Equity Cash Flow</span></span></div><div class="decision-card-row"><span class="decision-card-label">Cross-Check</span><span class="decision-card-value">P/B, Dividend Yield</span></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DCF Methods -->
+                <section class="section" id="dcf-methods">
+                    <div class="section-header"><div class="section-icon gold">💰</div><div><h2 class="section-title">DCF Methods</h2><div class="section-title-cn">現金流折現法</div></div></div>
+                    <div class="methods-grid">
+                        <!-- Enterprise DCF -->
+                        <div class="method-card" data-searchable="enterprise dcf wacc fcf gold standard" data-method="enterprise-dcf">
+                            <div class="card-accent"></div>
+                            <div class="card-body">
+                                <div class="card-header"><div><div class="method-name">Enterprise DCF ⭐</div><div class="method-name-cn">企業現金流折現法</div></div><span class="accuracy-badge accuracy-high">🟢 High</span><span class="collapse-icon">▼</span></div>
+                                <div class="card-collapsible">
+                                    <div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button><button class="card-tab" role="tab" onclick="switchTab(this,'example')">Example</button></div>
+                                    <div class="tab-content active" data-tab="formula">
+                                        <div class="formula-box"><div class="formula-header"><span class="formula-label">Enterprise Value</span><button class="copy-btn" onclick="copyFormula(this,'EV = Σ[FCF/(1+WACC)^t] + CV/(1+WACC)^n')">📋 Copy</button></div><div class="formula"><span class="var tooltip" data-tooltip="Enterprise Value 企業價值">EV</span> <span class="op">=</span> Σ[<span class="var tooltip" data-tooltip="Free Cash Flow 自由現金流">FCF</span><span class="op">÷</span>(1+<span class="var tooltip" data-tooltip="Weighted Average Cost of Capital">WACC</span>)<sup>t</sup>] <span class="op">+</span> <span class="var tooltip" data-tooltip="Continuing Value 持續價值">CV</span><span class="op">÷</span>(1+WACC)<sup>n</sup></div></div>
+                                        <div class="formula-box"><div class="formula-header"><span class="formula-label">Continuing Value (Gordon Growth)</span><button class="copy-btn" onclick="copyFormula(this,'CV = NOPAT × [1-(g/RONIC)] / (WACC-g)')">📋 Copy</button></div><div class="formula"><span class="var">CV</span> <span class="op">=</span> <span class="var tooltip" data-tooltip="Net Operating Profit After Taxes">NOPAT</span> <span class="op">×</span> [1-(<span class="var">g</span>/<span class="var tooltip" data-tooltip="Return on New Invested Capital">RONIC</span>)] <span class="op">÷</span> (<span class="var">WACC</span>-<span class="var">g</span>)</div></div>
+                                    </div>
+                                    <div class="tab-content" data-tab="scenario">
+                                        <div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Mature, profitable companies with stable cash flows. The gold standard because it directly reflects value creation fundamentals (ROIC, growth, WACC).</div></div>
+                                        <div class="scenario-box danger"><div class="scenario-label">⚠️ Avoid When 避免使用</div><div class="scenario-text">Financial institutions (debt is operational), early-stage unprofitable companies, or when capital structure changes significantly.</div></div>
+                                    </div>
+                                    <div class="tab-content" data-tab="example">
+                                        <div class="example-box"><div class="example-header"><span class="example-company">Apple Inc.</span><span class="example-ticker">AAPL</span></div><div class="example-calc">FCF = $110B | WACC = 9.2% | g = 3%
+CV = $110B × [1-(3%/20%)] ÷ (9.2%-3%)
+CV = $110B × 0.85 ÷ 6.2% = $1,508B
+EV ≈ PV(FCF) + PV(CV) ≈ $2.9T</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Economic Profit -->
+                        <div class="method-card" data-searchable="economic profit eva roic spread" data-method="economic-profit">
+                            <div class="card-accent"></div>
+                            <div class="card-body">
+                                <div class="card-header"><div><div class="method-name">Economic Profit / EVA</div><div class="method-name-cn">經濟利潤法</div></div><span class="accuracy-badge accuracy-high">🟢 High</span><span class="collapse-icon">▼</span></div>
+                                <div class="card-collapsible">
+                                    <div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button><button class="card-tab" role="tab" onclick="switchTab(this,'example')">Example</button></div>
+                                    <div class="tab-content active" data-tab="formula">
+                                        <div class="formula-box"><div class="formula-header"><span class="formula-label">Economic Profit</span><button class="copy-btn" onclick="copyFormula(this,'EP = IC × (ROIC - WACC)')">📋 Copy</button></div><div class="formula"><span class="var">EP</span> <span class="op">=</span> <span class="var tooltip" data-tooltip="Invested Capital">IC</span> <span class="op">×</span> (<span class="var tooltip" data-tooltip="Return on Invested Capital">ROIC</span> <span class="op">−</span> <span class="var">WACC</span>)</div></div>
+                                        <div class="formula-box"><div class="formula-header"><span class="formula-label">Enterprise Value</span><button class="copy-btn" onclick="copyFormula(this,'EV = IC₀ + PV(Economic Profits)')">📋 Copy</button></div><div class="formula"><span class="var">EV</span> <span class="op">=</span> <span class="var">IC₀</span> <span class="op">+</span> PV(Economic Profits)</div></div>
+                                    </div>
+                                    <div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Performance measurement and value creation analysis. Highlights whether ROIC exceeds cost of capital.</div></div></div>
+                                    <div class="tab-content" data-tab="example"><div class="example-box"><div class="example-header"><span class="example-company">Microsoft</span><span class="example-ticker">MSFT</span></div><div class="example-calc">IC = $200B | ROIC = 32% | WACC = 8%
+EP = $200B × (32% - 8%) = $48B/year
+EV = $200B + PV($48B stream)</div></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- APV -->
+                        <div class="method-card" data-searchable="apv adjusted present value leverage tax shield" data-method="apv">
+                            <div class="card-accent"></div>
+                            <div class="card-body">
+                                <div class="card-header"><div><div class="method-name">Adjusted Present Value (APV)</div><div class="method-name-cn">調整現值法</div></div><span class="accuracy-badge accuracy-high">🟢 High</span><span class="collapse-icon">▼</span></div>
+                                <div class="card-collapsible">
+                                    <div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div>
+                                    <div class="tab-content active" data-tab="formula"><div class="formula-box"><div class="formula-header"><span class="formula-label">APV Formula</span><button class="copy-btn" onclick="copyFormula(this,'EV = Vᵤ + PV(Tax Shields) - PV(Distress Costs)')">📋 Copy</button></div><div class="formula"><span class="var">EV</span> <span class="op">=</span> <span class="var tooltip" data-tooltip="Unlevered Value 無槓桿價值">Vᵤ</span> <span class="op">+</span> PV(Tax Shields) <span class="op">−</span> PV(Distress Costs)</div></div></div>
+                                    <div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">LBOs, changing capital structure, project finance. Separates operating value from financing effects.</div></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ECF -->
+                        <div class="method-card" data-searchable="equity cash flow bank insurance financial institution" data-method="ecf">
+                            <div class="card-accent"></div>
+                            <div class="card-body">
+                                <div class="card-header"><div><div class="method-name">Equity Cash Flow (ECF)</div><div class="method-name-cn">股權現金流法</div></div><span class="accuracy-badge accuracy-high">🟢 High</span><span class="collapse-icon">▼</span></div>
+                                <div class="card-collapsible">
+                                    <div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div>
+                                    <div class="tab-content active" data-tab="formula"><div class="formula-box"><div class="formula-header"><span class="formula-label">Equity Value</span><button class="copy-btn" onclick="copyFormula(this,'E = Σ[CFE/(1+kₑ)^t]')">📋 Copy</button></div><div class="formula"><span class="var">E</span> <span class="op">=</span> Σ[<span class="var tooltip" data-tooltip="Cash Flow to Equity 股權現金流">CFE</span> <span class="op">÷</span> (1+<span class="var tooltip" data-tooltip="Cost of Equity 股權成本">kₑ</span>)<sup>t</sup>]</div></div></div>
+                                    <div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Banks, insurance companies, and financial institutions where debt is a core operating component.</div></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Multiples -->
+                <section class="section" id="multiples">
+                    <div class="section-header"><div class="section-icon blue">📈</div><div><h2 class="section-title">Multiples Valuation</h2><div class="section-title-cn">倍數估值法</div></div></div>
+                    <div class="methods-grid">
+                        <div class="method-card" data-searchable="ev ebita enterprise multiple recommended" data-method="ev-ebita"><div class="card-accent blue"></div><div class="card-body"><div class="card-header"><div><div class="method-name">EV/EBITA ⭐</div><div class="method-name-cn">企業倍數（推薦）</div></div><span class="accuracy-badge accuracy-high">🟢 High</span><span class="collapse-icon">▼</span></div><div class="card-collapsible"><div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div><div class="tab-content active" data-tab="formula"><div class="formula-box blue"><div class="formula-header"><span class="formula-label">EV/EBITA Multiple</span><button class="copy-btn" onclick="copyFormula(this,'EV/EBITA = (Market Cap + Debt - Cash) / EBITA')">📋 Copy</button></div><div class="formula"><span class="var">EV/EBITA</span> <span class="op">=</span> (<span class="var">Market Cap</span> <span class="op">+</span> <span class="var">Debt</span> <span class="op">−</span> <span class="var">Cash</span>) <span class="op">÷</span> <span class="var tooltip" data-tooltip="EBIT + Amort. of Acquired Intangibles">EBITA</span></div></div></div><div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Why Preferred 為什麼推薦</div><div class="scenario-text">Excludes amortization of acquired intangibles. Capital structure neutral. Preferred over EV/EBITDA because it includes real depreciation.</div></div></div></div></div></div>
+
+                        <div class="method-card" data-searchable="pe price earnings ratio market" data-method="pe"><div class="card-accent blue"></div><div class="card-body"><div class="card-header"><div><div class="method-name">P/E Ratio</div><div class="method-name-cn">市盈率</div></div><span class="accuracy-badge accuracy-medium">🟡 Medium</span><span class="collapse-icon">▼</span></div><div class="card-collapsible"><div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div><div class="tab-content active" data-tab="formula"><div class="formula-box blue"><div class="formula-header"><span class="formula-label">P/E Ratio</span><button class="copy-btn" onclick="copyFormula(this,'P/E = Stock Price / EPS')">📋 Copy</button></div><div class="formula"><span class="var">P/E</span> <span class="op">=</span> <span class="var">Stock Price</span> <span class="op">÷</span> <span class="var tooltip" data-tooltip="Earnings Per Share 每股盈利">EPS</span></div></div></div><div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For</div><div class="scenario-text">Widely used for quick communication. Use Forward P/E rather than trailing.</div></div><div class="scenario-box danger"><div class="scenario-label">⚠️ Limitations</div><div class="scenario-text">Affected by leverage, accounting policies. Not for loss-making companies.</div></div></div></div></div></div>
+
+                        <div class="method-card" data-searchable="peg growth earnings" data-method="peg"><div class="card-accent blue"></div><div class="card-body"><div class="card-header"><div><div class="method-name">PEG Ratio</div><div class="method-name-cn">市盈增長比</div></div><span class="accuracy-badge accuracy-medium">🟡 Medium</span><span class="collapse-icon">▼</span></div><div class="card-collapsible"><div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div><div class="tab-content active" data-tab="formula"><div class="formula-box blue"><div class="formula-header"><span class="formula-label">PEG Ratio</span><button class="copy-btn" onclick="copyFormula(this,'PEG = P/E ÷ EPS Growth Rate')">📋 Copy</button></div><div class="formula"><span class="var">PEG</span> <span class="op">=</span> <span class="var">P/E</span> <span class="op">÷</span> <span class="var">EPS Growth Rate (%)</span></div></div></div><div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Comparing growth companies. PEG &lt; 1 often undervalued, PEG &gt; 2 may be overvalued.</div></div></div></div></div></div>
+
+                        <div class="method-card" data-searchable="ps price sales revenue unprofitable" data-method="ps"><div class="card-accent blue"></div><div class="card-body"><div class="card-header"><div><div class="method-name">P/S (EV/Revenue)</div><div class="method-name-cn">市銷率</div></div><span class="accuracy-badge accuracy-low">🟠 Low</span><span class="collapse-icon">▼</span></div><div class="card-collapsible"><div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div><div class="tab-content active" data-tab="formula"><div class="formula-box blue"><div class="formula-header"><span class="formula-label">P/S and EV/Revenue</span><button class="copy-btn" onclick="copyFormula(this,'P/S = Price / Sales Per Share')">📋 Copy</button></div><div class="formula"><span class="var">P/S</span> <span class="op">=</span> <span class="var">Price</span> <span class="op">÷</span> <span class="var">Sales Per Share</span><br><span class="var">EV/Revenue</span> <span class="op">=</span> <span class="var">EV</span> <span class="op">÷</span> <span class="var">Total Revenue</span></div></div></div><div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Unprofitable high-growth companies (SaaS, early-stage tech).</div></div><div class="scenario-box danger"><div class="scenario-label">⚠️ Major Limitation</div><div class="scenario-text">Ignores profitability completely.</div></div></div></div></div></div>
+
+                        <div class="method-card" data-searchable="pb price book bank insurance" data-method="pb"><div class="card-accent blue"></div><div class="card-body"><div class="card-header"><div><div class="method-name">P/B Ratio</div><div class="method-name-cn">市淨率</div></div><span class="accuracy-badge accuracy-medium">🟡 Medium</span><span class="collapse-icon">▼</span></div><div class="card-collapsible"><div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div><div class="tab-content active" data-tab="formula"><div class="formula-box blue"><div class="formula-header"><span class="formula-label">P/B Ratio</span><button class="copy-btn" onclick="copyFormula(this,'P/B = Stock Price / Book Value Per Share')">📋 Copy</button></div><div class="formula"><span class="var">P/B</span> <span class="op">=</span> <span class="var">Stock Price</span> <span class="op">÷</span> <span class="var tooltip" data-tooltip="Total Equity / Shares Outstanding">BVPS</span></div></div></div><div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Banks, insurance, and asset-heavy companies. P/B &gt; 1 when ROE &gt; Cost of Equity.</div></div></div></div></div></div>
+
+                        <div class="method-card" data-searchable="ev ebitda lbo private equity capital intensive" data-method="ev-ebitda"><div class="card-accent blue"></div><div class="card-body"><div class="card-header"><div><div class="method-name">EV/EBITDA</div><div class="method-name-cn">企業倍數</div></div><span class="accuracy-badge accuracy-medium">🟡 Medium</span><span class="collapse-icon">▼</span></div><div class="card-collapsible"><div class="card-tabs" role="tablist"><button class="card-tab active" role="tab" onclick="switchTab(this,'formula')">Core Formula</button><button class="card-tab" role="tab" onclick="switchTab(this,'scenario')">When to Use</button></div><div class="tab-content active" data-tab="formula"><div class="formula-box blue"><div class="formula-header"><span class="formula-label">EV/EBITDA</span><button class="copy-btn" onclick="copyFormula(this,'EV/EBITDA = Enterprise Value / EBITDA')">📋 Copy</button></div><div class="formula"><span class="var">EV/EBITDA</span> <span class="op">=</span> <span class="var">EV</span> <span class="op">÷</span> <span class="var tooltip" data-tooltip="Earnings Before Interest, Taxes, Depreciation & Amortization">EBITDA</span></div></div></div><div class="tab-content" data-tab="scenario"><div class="scenario-box"><div class="scenario-label">✅ Best For 最適合</div><div class="scenario-text">Capital-intensive industries, PE/LBO transactions. Widely used but inferior to EV/EBITA.</div></div></div></div></div></div>
+                    </div>
+                </section>
+
+                <!-- Glossary -->
+                <section class="section" id="glossary">
+                    <div class="glossary">
+                        <h2>📖 Formula Abbreviations Glossary 公式縮寫詞彙表</h2>
+                        <div class="glossary-grid">
+                            <div class="glossary-item"><span class="glossary-abbr">FCF</span><span class="glossary-full">Free Cash Flow <span class="cn">自由現金流</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">DCF</span><span class="glossary-full">Discounted Cash Flow <span class="cn">現金流折現</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">WACC</span><span class="glossary-full">Weighted Avg Cost of Capital <span class="cn">加權平均資本成本</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">NOPAT</span><span class="glossary-full">Net Operating Profit After Taxes <span class="cn">稅後淨營業利潤</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">ROIC</span><span class="glossary-full">Return on Invested Capital <span class="cn">投入資本回報率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">RONIC</span><span class="glossary-full">Return on New Invested Capital <span class="cn">新投資資本回報率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">CV</span><span class="glossary-full">Continuing Value <span class="cn">持續價值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">EV</span><span class="glossary-full">Enterprise Value <span class="cn">企業價值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">IC</span><span class="glossary-full">Invested Capital <span class="cn">投入資本</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">EP/EVA</span><span class="glossary-full">Economic Profit <span class="cn">經濟利潤</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">APV</span><span class="glossary-full">Adjusted Present Value <span class="cn">調整現值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">CFE</span><span class="glossary-full">Cash Flow to Equity <span class="cn">股權現金流</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">EBIT</span><span class="glossary-full">Earnings Before Interest & Taxes <span class="cn">息稅前利潤</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">EBITA</span><span class="glossary-full">EBIT + Acquired Intangibles Amort. <span class="cn">EBIT加回收購攤銷</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">EBITDA</span><span class="glossary-full">EBIT + Depreciation + Amortization <span class="cn">息稅折舊攤銷前利潤</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">EPS</span><span class="glossary-full">Earnings Per Share <span class="cn">每股盈利</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">P/E</span><span class="glossary-full">Price to Earnings Ratio <span class="cn">市盈率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">P/B</span><span class="glossary-full">Price to Book Ratio <span class="cn">市淨率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">ROE</span><span class="glossary-full">Return on Equity <span class="cn">股本回報率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">kₑ</span><span class="glossary-full">Cost of Equity <span class="cn">股權成本</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">kᵤ</span><span class="glossary-full">Unlevered Cost of Equity <span class="cn">無槓桿股權成本</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">k_d</span><span class="glossary-full">Cost of Debt <span class="cn">債務成本</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">Rᶠ</span><span class="glossary-full">Risk-Free Rate <span class="cn">無風險利率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">β</span><span class="glossary-full">Beta (Systematic Risk) <span class="cn">系統性風險係數</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">g</span><span class="glossary-full">Growth Rate <span class="cn">增長率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">T</span><span class="glossary-full">Tax Rate <span class="cn">稅率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">CAPM</span><span class="glossary-full">Capital Asset Pricing Model <span class="cn">資本資產定價模型</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">PEG</span><span class="glossary-full">Price/Earnings to Growth <span class="cn">市盈增長比</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">IRR</span><span class="glossary-full">Internal Rate of Return <span class="cn">內部回報率</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">NPV</span><span class="glossary-full">Net Present Value <span class="cn">淨現值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">LBO</span><span class="glossary-full">Leveraged Buyout <span class="cn">槓桿收購</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">SOTP</span><span class="glossary-full">Sum-of-the-Parts <span class="cn">分部加總估值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">DDM</span><span class="glossary-full">Dividend Discount Model <span class="cn">股利折現模型</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">ROV</span><span class="glossary-full">Real Options Valuation <span class="cn">實物期權估值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">CapEx</span><span class="glossary-full">Capital Expenditures <span class="cn">資本支出</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">D&A</span><span class="glossary-full">Depreciation & Amortization <span class="cn">折舊與攤銷</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">ΔWC</span><span class="glossary-full">Change in Working Capital <span class="cn">營運資金變動</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">D</span><span class="glossary-full">Debt Value <span class="cn">債務價值</span></span></div>
+                            <div class="glossary-item"><span class="glossary-abbr">E</span><span class="glossary-full">Equity Value <span class="cn">股權價值</span></span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="no-results" id="noResults"><div class="no-results-icon">🔍</div><div class="no-results-text">No matching results found</div><div style="font-size:0.85rem">Try different keywords or check the glossary</div></div>
+
+                <footer class="footer">
+                    <p class="footer-note">💡 <strong>Core Principle</strong>: DCF is the most accurate valuation method because it directly reflects value creation fundamentals (ROIC, Growth, WACC). Multiples are excellent cross-validation tools but should not be the primary method.</p>
+                    <p class="footer-credit">Reference: McKinsey Valuation 7th Edition | Professional Reference Tool</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- FAB Group -->
+    <div class="fab-group">
+        <button class="fc-fab" onclick="openFlowchart()" aria-label="Open Flowchart">🎯<span class="fab-tooltip">Decision Flowchart</span></button>
+        <button class="calc-fab" onclick="openDrawer()" aria-label="Open DCF Calculator">🧮<span class="fab-tooltip">DCF Calculator</span></button>
+    </div>
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+    <!-- DRAWER OVERLAY -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+    <!-- SLIDE-OUT CALCULATOR DRAWER -->
+    <div class="drawer-panel" id="drawerPanel">
+        <div class="drawer-header">
+            <div class="drawer-title">⚡ Two-Stage DCF Calculator<small>兩階段DCF計算器 — Explicit Forecast → Terminal Value</small></div>
+            <button class="drawer-close" onclick="closeDrawer()" aria-label="Close calculator panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <!-- Stage 1 -->
+            <div class="dcalc-stage-label">Stage 1 — Explicit Forecast 明確預測期</div>
+            <div class="dcalc-row"><span class="dcalc-label">FCF Year 1<small>自由現金流 ($M)</small></span><input type="range" class="dcalc-slider" id="dFCF" min="10" max="5000" value="500" step="10" aria-label="Free Cash Flow Year 1 in millions"><input type="text" class="dcalc-input" id="dFCFi" value="500" aria-label="FCF Year 1 value"></div>
+            <div class="dcalc-row"><span class="dcalc-label">High Growth<small>超額成長率 (%)</small></span><input type="range" class="dcalc-slider" id="dHG" min="0" max="40" value="12" step="0.5" aria-label="High growth rate percent"><input type="text" class="dcalc-input" id="dHGi" value="12.0" aria-label="High growth rate value"></div>
+            <div class="dcalc-row"><span class="dcalc-label">Forecast Years<small>預測年數</small></span><input type="range" class="dcalc-slider" id="dYrs" min="3" max="10" value="5" step="1" aria-label="Number of forecast years"><input type="text" class="dcalc-input" id="dYrsi" value="5" aria-label="Forecast years value"></div>
+
+            <div class="dcalc-divider"></div>
+
+            <!-- Stage 2 -->
+            <div class="dcalc-stage-label">Stage 2 — Terminal Value 終值</div>
+            <div class="dcalc-row"><span class="dcalc-label">Terminal g<small>永續成長率 (%)</small></span><input type="range" class="dcalc-slider" id="dG" min="0" max="6" value="3" step="0.25" aria-label="Terminal growth rate percent"><input type="text" class="dcalc-input" id="dGi" value="3.00" aria-label="Terminal growth rate value"></div>
+            <div class="dcalc-row">
+                <span class="dcalc-label">WACC<small>加權平均資本成本 (%)</small></span>
+                <input type="range" class="dcalc-slider" id="dW" min="4" max="18" value="9" step="0.25" aria-label="Weighted average cost of capital percent">
+                <input type="text" class="dcalc-input" id="dWi" value="9.00" aria-label="WACC value">
+                <button class="capm-toggle" onclick="toggleCAPM()" title="Build WACC from CAPM" aria-label="Open CAPM builder">⚙️</button>
+            </div>
+
+            <!-- CAPM Builder -->
+            <div class="capm-panel" id="capmPanel">
+                <div class="dcalc-row"><span class="dcalc-label">Risk-Free (Rᶠ)<small>無風險利率</small></span><input type="range" class="dcalc-slider" id="cRf" min="1" max="6" value="4.2" step="0.1" aria-label="Risk-free rate"><input type="text" class="dcalc-input" id="cRfi" value="4.20" aria-label="Risk-free rate value"></div>
+                <div class="dcalc-row"><span class="dcalc-label">Beta (β)<small>系統風險</small></span><input type="range" class="dcalc-slider" id="cBeta" min="0.3" max="2.5" value="1.1" step="0.05" aria-label="Beta coefficient"><input type="text" class="dcalc-input" id="cBetai" value="1.10" aria-label="Beta value"></div>
+                <div class="dcalc-row"><span class="dcalc-label">ERP<small>市場風險溢酬</small></span><input type="range" class="dcalc-slider" id="cERP" min="3" max="9" value="5.5" step="0.1" aria-label="Equity risk premium"><input type="text" class="dcalc-input" id="cERPi" value="5.50" aria-label="ERP value"></div>
+                <div class="capm-result" id="capmResult">CAPM kₑ = Rᶠ + β × ERP → <strong>10.25%</strong></div>
+                <div style="font-size:0.65rem;color:var(--text-muted);margin-top:4px">Note: Uses kₑ as simplified WACC proxy. For full WACC, weight kₑ with after-tax cost of debt.</div>
+            </div>
+
+            <!-- Results -->
+            <div class="dcalc-results">
+                <div class="dcalc-result-row"><span class="dcalc-result-label">PV of FCFs (Stage 1)</span><span class="dcalc-result-value" id="rPVFCF">—</span></div>
+                <div class="dcalc-result-row"><span class="dcalc-result-label">PV of Terminal Value</span><span class="dcalc-result-value" id="rPVTV">—</span></div>
+                <div class="dcalc-result-row total"><span class="dcalc-result-label" style="font-weight:600;color:var(--text-secondary)">Enterprise Value</span><span class="dcalc-result-value big" id="rEV">—</span></div>
+            </div>
+
+            <!-- Equity Bridge -->
+            <div class="equity-bridge">
+                <div class="equity-bridge-title">🔗 Equity Value Bridge — 股權價值橋樑 (optional)</div>
+                <div class="dcalc-row"><span class="dcalc-label">Net Debt<small>淨債務 ($M)</small></span><input type="text" class="dcalc-input" id="dNetDebt" value="0" style="width:100px" aria-label="Net debt in millions"></div>
+                <div class="dcalc-row"><span class="dcalc-label">Shares Out.<small>流通股數 (M)</small></span><input type="text" class="dcalc-input" id="dShares" value="1000" style="width:100px" aria-label="Shares outstanding in millions"></div>
+                <div class="implied-price-row"><span class="implied-price-label">Implied Share Price 隱含每股價值</span><span class="implied-price-value" id="rPrice">—</span></div>
+            </div>
+
+            <!-- PV Bar -->
+            <div class="pv-bar-section">
+                <div class="pv-bar-title">Value Composition 價值構成</div>
+                <div class="pv-bar-container"><div class="pv-bar-segment pv-bar-fcf" id="pvBarFCF" style="width:30%">30%</div><div class="pv-bar-segment pv-bar-tv" id="pvBarTV" style="width:70%">70%</div></div>
+                <div class="pv-bar-legend"><div class="pv-legend-item"><div class="pv-legend-dot fcf"></div>PV of FCFs</div><div class="pv-legend-item"><div class="pv-legend-dot tv"></div>PV of Terminal Value</div></div>
+            </div>
+
+            <!-- Waterfall Chart -->
+            <div class="waterfall-section">
+                <div class="pv-bar-title" style="margin-top:16px">Waterfall — Value Build-up 價值瀑布圖</div>
+                <canvas id="waterfallChart" height="180"></canvas>
+            </div>
+
+            <!-- Sensitivity Matrix -->
+            <div class="sensitivity-section">
+                <div class="sensitivity-title">Sensitivity Analysis — EV ($M) 敏感性分析矩陣</div>
+                <table class="sensitivity-table" id="sensTable">
+                    <thead><tr><th class="corner">WACC ↓ \ g →</th><th class="col-head" id="sg0"></th><th class="col-head" id="sg1"></th><th class="col-head" id="sg2"></th><th class="col-head" id="sg3"></th><th class="col-head" id="sg4"></th></tr></thead>
+                    <tbody id="sensBody"></tbody>
+                </table>
+                <div class="sensitivity-axis-label">Terminal Growth Rate (g) →</div>
+            </div>
+
+            <div class="mckinsey-note"><strong>McKinsey Insight:</strong> Terminal value typically accounts for <strong>70–80%+</strong> of enterprise value. The sensitivity matrix above shows how sensitive your valuation is to small changes in WACC and growth assumptions — always stress-test these.</div>
+        </div>
+    </div>
+
+    <!-- FLOWCHART DRAWER OVERLAY -->
+    <div class="drawer-overlay" id="fcOverlay" onclick="closeFlowchart()"></div>
+
+    <!-- FLOWCHART SLIDE-OUT DRAWER -->
+    <div class="fc-drawer-panel" id="fcPanel">
+        <div class="drawer-header">
+            <div class="drawer-title">🎯 Valuation Method Selector<small>估值方法選擇流程圖 — Interactive Decision Tree</small></div>
+            <button class="drawer-close" onclick="closeFlowchart()" aria-label="Close flowchart panel">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="fc-progress" id="fcProgress">
+                <div class="fc-dot active"></div><div class="fc-dot"></div><div class="fc-dot"></div>
+                <div class="fc-dot"></div><div class="fc-dot"></div><div class="fc-dot"></div>
+            </div>
+            <div id="fcContainer"></div>
+
+            <div class="fc-section-divider"></div>
+            <div class="fc-section-title">📊 Multiples Quick Reference 倍數速查表</div>
+            <div class="fc-multiples-grid">
+                <div class="fc-mult-card"><div class="fc-mult-name">P/E</div><div class="fc-mult-cn">市盈率</div><div class="fc-mult-when">✅ 盈利穩定的成熟公司<br>❌ 虧損、週期性行業</div></div>
+                <div class="fc-mult-card"><div class="fc-mult-name">PEG</div><div class="fc-mult-cn">市盈增長比</div><div class="fc-mult-when">✅ 增長型公司比較<br>❌ 低增長或負增長</div></div>
+                <div class="fc-mult-card"><div class="fc-mult-name">P/S</div><div class="fc-mult-cn">市銷率</div><div class="fc-mult-when">✅ 未盈利高增長公司<br>❌ 利潤率差異大時</div></div>
+                <div class="fc-mult-card"><div class="fc-mult-name">EV/EBITDA</div><div class="fc-mult-cn">企業倍數</div><div class="fc-mult-when">✅ 資本密集、PE交易<br>❌ 需注意 CapEx 差異</div></div>
+                <div class="fc-mult-card"><div class="fc-mult-name">P/B</div><div class="fc-mult-cn">市淨率</div><div class="fc-mult-when">✅ 銀行、保險、重資產<br>❌ 輕資產、科技公司</div></div>
+                <div class="fc-mult-card"><div class="fc-mult-name">EV/EBITA ⭐</div><div class="fc-mult-cn">McKinsey 推薦</div><div class="fc-mult-when">⭐ 排除收購攤銷扭曲<br>✅ 跨公司比較最佳</div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ========== THEME TOGGLE ==========
+    function toggleTheme() {
+        const html = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        btn.textContent = isDark ? '🌞' : '🌙';
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        if (wfChart) rebuildWaterfallTheme();
+    }
+    (function initTheme() {
+        const saved = localStorage.getItem('theme');
+        if (saved) {
+            document.documentElement.setAttribute('data-theme', saved);
+            if (saved === 'light') document.getElementById('themeToggle').textContent = '🌞';
+        }
+    })();
+
+    // ========== READING PROGRESS ==========
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById('readingProgress').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+        document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+        document.querySelector('.top-bar').classList.toggle('scrolled', window.scrollY > 8);
+    });
+
+    // ========== SIDEBAR ==========
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    document.addEventListener('click', e => {
+        const sb = document.getElementById('sidebar'), tg = document.querySelector('.sidebar-toggle');
+        if (window.innerWidth <= 1200 && !sb.contains(e.target) && !tg.contains(e.target) && sb.classList.contains('open')) sb.classList.remove('open');
+    });
+
+    // Section tracking
+    const sections = document.querySelectorAll('.section');
+    const navItems = document.querySelectorAll('.nav-item[href]');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { const id = e.target.id; navItems.forEach(n => { n.classList.toggle('active', n.getAttribute('href') === '#'+id); }); }});
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => obs.observe(s));
+
+    // ========== SEARCH ==========
+    const searchInput = document.getElementById('searchInput');
+    const methodCards = document.querySelectorAll('.method-card');
+    const tableRows = document.querySelectorAll('.decision-table tbody tr');
+    const noResults = document.getElementById('noResults');
+    const cardOrigHTML = new Map();
+    methodCards.forEach(c => cardOrigHTML.set(c, c.querySelector('.card-body').innerHTML));
+
+    function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function highlightText(el, q) {
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+        while (w.nextNode()) nodes.push(w.currentNode);
+        const rx = new RegExp(`(${escReg(q)})`, 'gi');
+        nodes.forEach(n => { if (rx.test(n.textContent)) { const s = document.createElement('span'); s.innerHTML = n.textContent.replace(rx, '<mark class="search-highlight">$1</mark>'); n.parentNode.replaceChild(s, n); }});
+    }
+    function smartExpandTab(card, q) {
+        const tabs = card.querySelectorAll('.tab-content'), btns = card.querySelectorAll('.card-tab');
+        const active = card.querySelector('.tab-content.active');
+        if (active && active.textContent.toLowerCase().includes(q)) return;
+        for (let i = 0; i < tabs.length; i++) {
+            if (tabs[i].textContent.toLowerCase().includes(q)) { tabs.forEach(t => t.classList.remove('active')); btns.forEach(b => b.classList.remove('active')); tabs[i].classList.add('active'); if (btns[i]) btns[i].classList.add('active'); return; }
+        }
+    }
+    let sDebounce;
+    searchInput.addEventListener('input', e => {
+        clearTimeout(sDebounce);
+        sDebounce = setTimeout(() => {
+            const q = e.target.value.toLowerCase().trim();
+            let has = false;
+            methodCards.forEach(c => { c.querySelector('.card-body').innerHTML = cardOrigHTML.get(c); });
+            methodCards.forEach(c => {
+                const s = c.dataset.searchable || '', t = c.textContent.toLowerCase();
+                const m = !q || s.includes(q) || t.includes(q);
+                c.classList.toggle('hidden', !m);
+                if (m) { has = true; if (q) { smartExpandTab(c, q); highlightText(c.querySelector('.card-body'), q); } }
+            });
+            tableRows.forEach(r => { const m = !q || (r.dataset.searchable||'').includes(q) || r.textContent.toLowerCase().includes(q); r.style.display = m ? '' : 'none'; if (m) has = true; });
+            noResults.classList.toggle('visible', !has && !!q);
+        }, 180);
+    });
+    function clearSearch() {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+    }
+    document.addEventListener('keydown', e => { if ((e.metaKey||e.ctrlKey) && e.key === 'k') { e.preventDefault(); searchInput.focus(); } if (e.key === 'Escape') { closeDrawer(); closeFlowchart(); } });
+
+    // ========== TAB SWITCHING ==========
+    function switchTab(btn, tabName) {
+        const card = btn.closest('.method-card') || btn.closest('.card-body')?.parentElement;
+        if (!card) return;
+        card.querySelectorAll('.card-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const tgt = card.querySelector(`[data-tab="${tabName}"]`);
+        if (tgt) { void tgt.offsetWidth; tgt.classList.add('active'); }
+    }
+
+    // ========== CARD COLLAPSE (mobile) ==========
+    document.querySelectorAll('.card-header').forEach(h => {
+        h.style.cursor = 'pointer';
+        h.addEventListener('click', e => {
+            if (window.innerWidth > 768) return;
+            if (e.target.closest('.card-tab') || e.target.closest('.copy-btn')) return;
+            h.closest('.method-card').classList.toggle('collapsed');
+        });
+    });
+
+    // ========== COPY FORMULA ==========
+    function copyFormula(btn, f) {
+        navigator.clipboard.writeText(f).then(() => { btn.classList.add('copied'); btn.innerHTML = '✓ Copied'; setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '📋 Copy'; }, 2000); });
+    }
+
+    // ========== DRAWER ==========
+    function openDrawer() {
+        closeFlowchart(); // close other drawer if open
+        document.getElementById('drawerOverlay').classList.add('open');
+        document.getElementById('drawerPanel').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        updateCalc();
+    }
+    function closeDrawer() {
+        document.getElementById('drawerOverlay').classList.remove('open');
+        document.getElementById('drawerPanel').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // ========== FLOWCHART DRAWER ==========
+    function openFlowchart() {
+        closeDrawer(); // close other drawer if open
+        document.getElementById('fcOverlay').classList.add('open');
+        document.getElementById('fcPanel').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (!fcInitialized) { fcInitialized = true; fcRender('q1'); }
+    }
+    function closeFlowchart() {
+        document.getElementById('fcOverlay').classList.remove('open');
+        document.getElementById('fcPanel').classList.remove('open');
+        if (!document.getElementById('drawerPanel').classList.contains('open')) document.body.style.overflow = '';
+    }
+
+    // ========== DECISION TREE DATA ==========
+    let fcInitialized = false;
+    let fcHistory = [];
+    const fcTree = {
+        q1: { n:1, q:"是否金融機構（銀行、保險、資產管理）？", en:"Is it a Financial Institution?",
+            opts:[{t:"是 Yes",next:"r_ecf",c:"yes"},{t:"否 No",next:"q2",c:"no"}] },
+        q2: { n:2, q:"公司目前是否盈利？", en:"Is the company currently profitable?",
+            opts:[{t:"是 Yes",next:"q3",c:"yes"},{t:"否 No",next:"r_revenue",c:"no"}] },
+        q3: { n:3, q:"是否高增長公司？（營收增長 >15%）", en:"High-growth company? (Revenue growth >15%)",
+            opts:[{t:"是 Yes",next:"r_growth",c:"yes"},{t:"否 No",next:"q4",c:"no"}] },
+        q4: { n:4, q:"是否資本密集型行業？（製造、電信、能源）", en:"Capital-intensive industry?",
+            opts:[{t:"是 Yes",next:"r_capint",c:"yes"},{t:"否 No",next:"q5",c:"no"}] },
+        q5: { n:5, q:"是否多元化集團（多個不同業務線）？", en:"Diversified conglomerate?",
+            opts:[{t:"是 Yes",next:"r_sotp",c:"yes"},{t:"否 No",next:"q6",c:"no"}] },
+        q6: { n:6, q:"盈利是否穩定？（非週期性行業）", en:"Are earnings stable? (Non-cyclical)",
+            opts:[{t:"是 穩定",next:"r_dcf",c:"yes"},{t:"否 週期性",next:"r_cyc",c:"no"}] },
+        r_ecf: { type:"result", icon:"🏦", method:"Equity Cash Flow", cn:"股權現金流法",
+            why:"金融機構的負債是經營核心（如存款），無法與經營分離，應直接估算股權價值。",
+            whyEn:"Debt is core to operations for financial institutions.",
+            mults:["P/B 市淨率"], multsDesc:"P/B 是金融機構首選倍數。當 ROE > 資本成本時，P/B 應 > 1。", alts:["Dividend Yield","P/E (穩定銀行)"] },
+        r_revenue: { type:"result", icon:"🚀", method:"Scenario DCF + Revenue Multiples", cn:"情境DCF + 營收倍數",
+            why:"未盈利公司無法使用 P/E，應用營收倍數配合情境 DCF 分析未來盈利潛力。",
+            whyEn:"Unprofitable companies need revenue-based multiples.",
+            mults:["P/S 市銷率","EV/Revenue"], multsDesc:"SaaS 公司通常 EV/Revenue 在 5-15x，需配合未來利潤率預期。", alts:["EV/Users","EV/ARR (SaaS)"] },
+        r_growth: { type:"result", icon:"📈", method:"Scenario DCF", cn:"情境分析法",
+            why:"高增長公司未來不確定性大，通過多情境加權平均反映價值分佈。",
+            whyEn:"High-growth needs multiple scenarios to capture uncertainty.",
+            mults:["PEG 市盈增長比"], multsDesc:"PEG < 1 通常被認為低估，PEG > 2 可能高估。需確保增長率預測合理。", alts:["Forward P/E","EV/EBITA"] },
+        r_capint: { type:"result", icon:"🏭", method:"Enterprise DCF", cn:"企業現金流折現",
+            why:"資本密集行業折舊差異大，EBITDA 消除這種差異，便於跨公司比較。",
+            whyEn:"Capital-intensive industries have varying depreciation policies.",
+            mults:["EV/EBITDA 企業倍數"], multsDesc:"電信通常 6-8x，製造業 8-12x。", alts:["EV/EBITA ⭐","EV/IC"] },
+        r_sotp: { type:"result", icon:"🧩", method:"Sum-of-Parts (SOTP)", cn:"分部加總法",
+            why:"多元化集團各業務風險不同，單一倍數會被平均化，應分別估值後加總。",
+            whyEn:"Conglomerates need separate valuation for each segment.",
+            mults:["各分部適用倍數"], multsDesc:"科技分部用 EV/EBITA，金融分部用 P/B，消費分部用 P/E，加總後考慮集團折價。", alts:["Segment DCF","Conglomerate Discount"] },
+        r_dcf: { type:"result", icon:"⭐", method:"Enterprise DCF", cn:"企業現金流折現法（黃金標準）",
+            why:"DCF 是估值「黃金標準」，直接基於 ROIC、增長、WACC 等價值驅動因素。",
+            whyEn:"Enterprise DCF is the gold standard for valuation.",
+            mults:["P/E 市盈率","EV/EBITA"], multsDesc:"成熟公司 P/E 通常 15-25x。EV/EBITA 更推薦，排除收購攤銷和槓桿影響。", alts:["DDM (穩定派息)","Economic Profit"] },
+        r_cyc: { type:"result", icon:"🔄", method:"Normalized DCF", cn:"正常化DCF",
+            why:"週期性公司盈利波動大，用「正常化」（週期平均）盈利避免高估/低估。",
+            whyEn:"Use cycle-average earnings for cyclical companies.",
+            mults:["Normalized P/E","P/B"], multsDesc:"用週期平均的「正常化 P/E」。P/B 也適用（帳面價值較穩定）。", alts:["EV/Replacement Cost","Normalized EBITDA"] }
+    };
+
+    function fcRender(id) {
+        const node = fcTree[id], box = document.getElementById('fcContainer');
+        if (node.type === 'result') { fcRenderResult(node); return; }
+        fcHistory.push(id);
+        fcUpdateDots();
+        box.innerHTML = `<div class="fc-question-card">
+            <div class="fc-question-number">${node.n}</div>
+            <div class="fc-question-text">${node.q}</div>
+            <div class="fc-question-text-en">${node.en}</div>
+            <div class="fc-options">${node.opts.map(o => `<button class="fc-option-btn ${o.c}" onclick="fcAnswer('${o.next}')">${o.t}</button>`).join('')}</div>
+        </div>`;
+    }
+    function fcRenderResult(r) {
+        fcUpdateDots(true);
+        document.getElementById('fcContainer').innerHTML = `<div class="fc-result-card">
+            <div class="fc-result-icon">${r.icon}</div>
+            <div class="fc-result-method">${r.method}</div>
+            <div class="fc-result-method-cn">${r.cn}</div>
+            <div class="fc-result-reason"><h4>💡 Why? 為什麼？</h4><p>${r.why}</p><p style="margin-top:6px;color:var(--text-muted);font-size:0.8rem">${r.whyEn}</p></div>
+            <div class="fc-result-multiples"><h4>📊 Recommended Multiples 配對倍數</h4><div>${r.mults.map(m => `<span class="fc-multiple-tag">${m}</span>`).join('')}</div><p class="fc-multiple-desc">${r.multsDesc}</p></div>
+            <div class="fc-result-alts"><h4>Also Consider 其他方法</h4><div class="fc-alt-methods">${r.alts.map(a => `<span class="fc-alt-method">${a}</span>`).join('')}</div></div>
+            <button class="fc-restart-btn" onclick="fcRestart()">🔄 Restart 重新開始</button>
+        </div>`;
+    }
+    function fcAnswer(next) { fcRender(next); }
+    function fcRestart() { fcHistory = []; fcRender('q1'); }
+    function fcUpdateDots(done) {
+        document.querySelectorAll('.fc-dot').forEach((d,i) => {
+            d.classList.remove('active','completed');
+            if (done) d.classList.add('completed');
+            else if (i < fcHistory.length - 1) d.classList.add('completed');
+            else if (i === fcHistory.length - 1) d.classList.add('active');
+        });
+    }
+
+    // ========== CAPM TOGGLE ==========
+    function toggleCAPM() { document.getElementById('capmPanel').classList.toggle('open'); }
+    function updateCAPM() {
+        const rf = parseFloat(document.getElementById('cRf').value);
+        const beta = parseFloat(document.getElementById('cBeta').value);
+        const erp = parseFloat(document.getElementById('cERP').value);
+        const ke = rf + beta * erp;
+        document.getElementById('capmResult').innerHTML = `CAPM kₑ = ${rf.toFixed(1)}% + ${beta.toFixed(2)} × ${erp.toFixed(1)}% → <strong>${ke.toFixed(2)}%</strong>`;
+        // Push to WACC
+        document.getElementById('dW').value = ke.toFixed(2);
+        document.getElementById('dWi').value = ke.toFixed(2);
+        updateCalc();
+    }
+
+    // ========== NUMBER TICKER ==========
+    function animNum(el, target, pre='$', suf='M', dur=350) {
+        const start = parseFloat(el.dataset.cv) || 0, st = performance.now();
+        function tick(now) {
+            const p = Math.min((now-st)/dur, 1), ep = 1-Math.pow(1-p,3), cur = start+(target-start)*ep;
+            el.textContent = Math.abs(cur) >= 1000 ? `${pre}${cur.toLocaleString('en-US',{maximumFractionDigits:0})}${suf}` : `${pre}${cur.toLocaleString('en-US',{maximumFractionDigits:1})}${suf}`;
+            if (p < 1) requestAnimationFrame(tick); else el.dataset.cv = target;
+        }
+        requestAnimationFrame(tick);
+    }
+
+    // ========== SYNC SLIDER/INPUT ==========
+    function updateSliderFill(sl) {
+        const pct = ((sl.value - sl.min) / (sl.max - sl.min)) * 100;
+        sl.style.setProperty('--fill-pct', pct + '%');
+    }
+    // Parse input that may contain commas: "1,000.5" → 1000.5
+    function parseFinancial(str) { return parseFloat(String(str).replace(/,/g, '')); }
+    // Format number with thousands separators: 12500.0 → "12,500.0"
+    function fmtFinancial(val, dec) {
+        const parts = val.toFixed(dec).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
+    }
+    function sync(sl, inp, dec, cb) {
+        updateSliderFill(sl);
+        sl.addEventListener('input', () => { inp.value = fmtFinancial(parseFloat(sl.value), dec); updateSliderFill(sl); cb(); });
+        inp.addEventListener('input', () => { let v = parseFinancial(inp.value); if (!isNaN(v)) { v = Math.max(+sl.min, Math.min(+sl.max, v)); sl.value = v; updateSliderFill(sl); } cb(); });
+        inp.addEventListener('blur', () => { let v = parseFinancial(inp.value); if (isNaN(v)) v = +sl.value; v = Math.max(+sl.min, Math.min(+sl.max, v)); inp.value = fmtFinancial(v, dec); sl.value = v; updateSliderFill(sl); cb(); });
+    }
+
+    // ========== WATERFALL CHART ==========
+    let wfChart = null;
+    function initWaterfall() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+        const textColor = isDark ? '#9ca3af' : '#6b7280';
+        const ctx = document.getElementById('waterfallChart').getContext('2d');
+        wfChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['PV of FCFs', 'PV of TV', 'Enterprise Value'],
+                datasets: [
+                    { label: 'Base', data: [0, 0, 0], backgroundColor: 'transparent', borderWidth: 0, barPercentage: 0.55 },
+                    { label: 'Value', data: [0, 0, 0], backgroundColor: ['#06b6d4', '#f0b90b', '#10b981'], borderRadius: 4, barPercentage: 0.55 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                animation: false,
+                plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label === 'Base' ? '' : `$${(c.raw).toLocaleString('en-US',{maximumFractionDigits:0})}M` } } },
+                scales: {
+                    x: { stacked: true, grid: { display: false }, ticks: { color: textColor, font: { size: 10, family: 'JetBrains Mono' } } },
+                    y: { stacked: true, grid: { color: gridColor, borderDash: [4, 4] }, ticks: { color: textColor, font: { size: 10, family: 'JetBrains Mono' }, callback: v => '$'+v.toLocaleString()+'M' } }
+                }
+            }
+        });
+    }
+    function renderWaterfall() {
+        const pvFCF = parseFloat(document.getElementById('rPVFCF').dataset.cv) || 0;
+        const pvTV = parseFloat(document.getElementById('rPVTV').dataset.cv) || 0;
+        const totalEV = pvFCF + pvTV;
+
+        if (!wfChart) { initWaterfall(); }
+
+        // Update data only — no destroy/recreate
+        wfChart.data.datasets[0].data = [0, pvFCF, 0];
+        wfChart.data.datasets[1].data = [pvFCF, pvTV, totalEV];
+        wfChart.update('none');
+    }
+    function rebuildWaterfallTheme() {
+        // Full rebuild only on theme switch
+        if (wfChart) { wfChart.destroy(); wfChart = null; }
+        renderWaterfall();
+    }
+
+    // ========== SENSITIVITY MATRIX ==========
+    function updateSensitivity(fcf, hg, yrs, baseG, baseW) {
+        const gSteps = [-1, -0.5, 0, 0.5, 1].map(d => baseG + d);
+        const wSteps = [-1, -0.5, 0, 0.5, 1].map(d => baseW + d);
+        for (let i = 0; i < 5; i++) document.getElementById('sg'+i).textContent = gSteps[i].toFixed(1)+'%';
+
+        let allVals = [];
+        let html = '';
+        for (let wi = 0; wi < 5; wi++) {
+            html += `<tr><th class="row-head">${wSteps[wi].toFixed(1)}%</th>`;
+            for (let gi = 0; gi < 5; gi++) {
+                const w = wSteps[wi]/100, g = gSteps[gi]/100;
+                let pv = 0, cf = fcf;
+                for (let t = 1; t <= yrs; t++) { cf = t===1 ? fcf : cf*(1+hg/100); pv += cf/Math.pow(1+w,t); }
+                let pvt = 0;
+                if (w > g) { pvt = (cf*(1+g)/(w-g))/Math.pow(1+w,yrs); }
+                const ev = pv + pvt;
+                allVals.push(ev);
+                const isCurrent = wi===2 && gi===2;
+                html += `<td class="${isCurrent?'current':''}" data-ev="${ev}">${ev >= 1000 ? Math.round(ev/1000)+'K' : Math.round(ev)}</td>`;
+            }
+            html += '</tr>';
+        }
+        document.getElementById('sensBody').innerHTML = html;
+
+        // Heatmap coloring — theme-adaptive
+        const min = Math.min(...allVals.filter(v=>v>0)), max = Math.max(...allVals);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const alpha = isDark ? 0.2 : 0.18;
+        document.querySelectorAll('#sensBody td').forEach(td => {
+            const v = parseFloat(td.dataset.ev);
+            if (v <= 0 || isNaN(v)) { td.style.background = isDark ? 'rgba(239,68,68,0.25)' : 'rgba(220,38,38,0.12)'; td.textContent = 'N/A'; return; }
+            const pct = max > min ? (v - min)/(max - min) : 0.5;
+            // Dark: muted red→green; Light: purer crimson→emerald for contrast
+            const r = isDark ? Math.round(239 - pct * 200) : Math.round(220 - pct * 185);
+            const g = isDark ? Math.round(80 + pct * 120) : Math.round(50 + pct * 150);
+            const b = isDark ? Math.round(68 + pct * 20) : Math.round(38 + pct * 30);
+            td.style.background = `rgba(${r},${g},${b},${alpha})`;
+            td.style.color = isDark ? 'var(--text-primary)' : '#1f2937';
+        });
+    }
+
+    // ========== MAIN CALC UPDATE ==========
+    function updateCalc() {
+        const fcf = parseFloat(document.getElementById('dFCF').value);
+        const hg = parseFloat(document.getElementById('dHG').value);
+        const yrs = parseInt(document.getElementById('dYrs').value);
+        const g = parseFloat(document.getElementById('dG').value) / 100;
+        const wacc = parseFloat(document.getElementById('dW').value) / 100;
+        if ([fcf,hg,yrs,g,wacc].some(isNaN)) return;
+
+        let pvFCF = 0, cf = fcf;
+        for (let t = 1; t <= yrs; t++) { cf = t===1 ? fcf : cf*(1+hg/100); pvFCF += cf/Math.pow(1+wacc,t); }
+        let pvTV = 0;
+        if (wacc > g) { pvTV = (cf*(1+g)/(wacc-g))/Math.pow(1+wacc,yrs); }
+        const totalEV = pvFCF + pvTV;
+
+        animNum(document.getElementById('rPVFCF'), pvFCF); 
+        animNum(document.getElementById('rPVTV'), pvTV);
+        animNum(document.getElementById('rEV'), totalEV, '$', 'M', 400);
+
+        // Equity bridge
+        const nd = parseFinancial(document.getElementById('dNetDebt').value) || 0;
+        const sh = parseFinancial(document.getElementById('dShares').value) || 1;
+        const eqVal = totalEV - nd;
+        const price = eqVal / sh;
+        document.getElementById('rPrice').textContent = price > 0 ? `$${price.toFixed(2)}` : '—';
+
+        // PV bar
+        if (totalEV > 0) {
+            const fp = Math.round(pvFCF/totalEV*100), tp = 100-fp;
+            document.getElementById('pvBarFCF').style.width = fp+'%'; document.getElementById('pvBarFCF').textContent = fp>=8?fp+'%':'';
+            document.getElementById('pvBarTV').style.width = tp+'%'; document.getElementById('pvBarTV').textContent = tp>=8?tp+'%':'';
+        }
+
+        if (wacc <= g) { document.getElementById('rEV').textContent = 'Invalid (g ≥ WACC)'; document.getElementById('rPrice').textContent = '—'; }
+
+        renderWaterfall();
+        updateSensitivity(fcf, hg, yrs, parseFloat(document.getElementById('dG').value), parseFloat(document.getElementById('dW').value));
+    }
+
+    // ========== INIT SYNC PAIRS ==========
+    sync(document.getElementById('dFCF'), document.getElementById('dFCFi'), 0, updateCalc);
+    sync(document.getElementById('dHG'), document.getElementById('dHGi'), 1, updateCalc);
+    sync(document.getElementById('dYrs'), document.getElementById('dYrsi'), 0, updateCalc);
+    sync(document.getElementById('dG'), document.getElementById('dGi'), 2, updateCalc);
+    sync(document.getElementById('dW'), document.getElementById('dWi'), 2, updateCalc);
+    sync(document.getElementById('cRf'), document.getElementById('cRfi'), 2, updateCAPM);
+    sync(document.getElementById('cBeta'), document.getElementById('cBetai'), 2, updateCAPM);
+    sync(document.getElementById('cERP'), document.getElementById('cERPi'), 2, updateCAPM);
+    document.getElementById('dNetDebt').addEventListener('input', updateCalc);
+    document.getElementById('dShares').addEventListener('input', updateCalc);
+
+    // Init
+    updateCalc();
+    </script>
+</body>
+</html>
